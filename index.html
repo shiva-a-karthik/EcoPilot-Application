@@ -367,7 +367,7 @@
 
                     <!-- Feature Card 1: Battery Monitoring -->
                     <div
-                        class="group bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
+                        class="group h-full flex flex-col bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
                         <div
                             class="bg-brand-tealLight p-3.5 rounded-xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
                             <!-- Battery Status Icon -->
@@ -385,7 +385,7 @@
 
                     <!-- Feature Card 2: Smart Trip Planning -->
                     <div
-                        class="group bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
+                        class="group h-full flex flex-col bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
                         <div
                             class="bg-brand-tealLight p-3.5 rounded-xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
                             <!-- Route Icon -->
@@ -403,7 +403,7 @@
 
                     <!-- Feature Card 3: Charging Station Finder -->
                     <div
-                        class="group bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
+                        class="group h-full flex flex-col bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
                         <div
                             class="bg-brand-tealLight p-3.5 rounded-xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
                             <!-- Map Pin + Bolt Icon -->
@@ -423,7 +423,7 @@
 
                     <!-- Feature Card 4: Maintenance Tracking -->
                     <div
-                        class="group bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
+                        class="group h-full flex flex-col bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
                         <div
                             class="bg-brand-tealLight p-3.5 rounded-xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
                             <!-- Wrench/Calendar Icon -->
@@ -443,7 +443,7 @@
 
                     <!-- Feature Card 5: Battery Health Insights -->
                     <div
-                        class="group bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
+                        class="group h-full flex flex-col bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
                         <div
                             class="bg-brand-tealLight p-3.5 rounded-xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
                             <!-- Analytics Chart Icon -->
@@ -461,7 +461,7 @@
 
                     <!-- Feature Card 6: Emergency Support -->
                     <div
-                        class="group bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
+                        class="group h-full flex flex-col bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
                         <div
                             class="bg-brand-tealLight p-3.5 rounded-xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
                             <!-- Support Lifeline Icon -->
@@ -487,73 +487,99 @@
                 <!-- Section Header -->
                 <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
                     <h2 class="text-xs font-bold uppercase tracking-widest text-brand-teal">Trip Planner</h2>
-                    <p class="text-3xl sm:text-4xl font-bold tracking-tight text-brand-emerald font-display">Smart EV Trip Planner</p>
-                    <p class="text-base text-brand-slateMuted">Plan your journey with confidence and reduce range anxiety.</p>
+                    <p class="text-3xl sm:text-4xl font-bold tracking-tight text-brand-emerald font-display">Smart EV
+                        Trip Planner</p>
+                    <p class="text-base text-brand-slateMuted">Plan your journey with confidence and reduce range
+                        anxiety.</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-                    
+
                     <!-- Form Container -->
                     <div class="bg-brand-slateBg rounded-2xl p-8 border border-slate-100 shadow-premium">
                         <form id="trip-planner-form" class="space-y-6">
                             <div>
-                                <label for="battery-percentage" class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Current Battery Percentage (%)</label>
+                                <label for="battery-percentage"
+                                    class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Current
+                                    Battery Percentage (%)</label>
                                 <div class="relative">
                                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <svg class="h-5 w-5 text-brand-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                                        <svg class="h-5 w-5 text-brand-teal" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
                                         </svg>
                                     </div>
                                     <input type="number" id="battery-percentage" min="0" max="100" required
                                         class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent bg-white text-brand-slateDark text-sm transition-all"
                                         placeholder="e.g. 80">
                                 </div>
-                                <p id="battery-error" class="hidden text-xs text-red-500 mt-1">Battery percentage must be between 0 and 100.</p>
+                                <p id="battery-error" class="hidden text-xs text-red-500 mt-1">Battery percentage must
+                                    be between 0 and 100.</p>
                             </div>
 
                             <div>
-                                <label for="vehicle-range" class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Vehicle Maximum Range (km)</label>
+                                <label for="vehicle-range"
+                                    class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Vehicle
+                                    Maximum Range (km)</label>
                                 <div class="relative">
                                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <svg class="h-5 w-5 text-brand-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                        <svg class="h-5 w-5 text-brand-teal" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M13 10V3L4 14h7v7l9-11h-7z" />
                                         </svg>
                                     </div>
                                     <input type="number" id="vehicle-range" min="1" required
                                         class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent bg-white text-brand-slateDark text-sm transition-all"
                                         placeholder="e.g. 400">
                                 </div>
-                                <p id="range-error" class="hidden text-xs text-red-500 mt-1">Vehicle range must be greater than 0.</p>
+                                <p id="range-error" class="hidden text-xs text-red-500 mt-1">Vehicle range must be
+                                    greater than 0.</p>
                             </div>
 
                             <div>
-                                <label for="destination-distance" class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Destination Distance (km)</label>
+                                <label for="destination-distance"
+                                    class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Destination
+                                    Distance (km)</label>
                                 <div class="relative">
                                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <svg class="h-5 w-5 text-brand-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <svg class="h-5 w-5 text-brand-teal" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                                         </svg>
                                     </div>
                                     <input type="number" id="destination-distance" min="1" required
                                         class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent bg-white text-brand-slateDark text-sm transition-all"
                                         placeholder="e.g. 120">
                                 </div>
-                                <p id="distance-error" class="hidden text-xs text-red-500 mt-1">Destination distance must be greater than 0.</p>
+                                <p id="distance-error" class="hidden text-xs text-red-500 mt-1">Destination distance
+                                    must be greater than 0.</p>
                             </div>
 
                             <div class="flex flex-col sm:flex-row gap-4 pt-2">
-                                <button type="button" id="calc-trip-btn" class="flex-1 inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-bold rounded-xl text-white bg-brand-emerald hover:bg-brand-emeraldHover hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-emerald transition-all transform hover:-translate-y-0.5">
+                                <button type="button" id="calc-trip-btn"
+                                    class="flex-1 inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-bold rounded-xl text-white bg-brand-emerald hover:bg-brand-emeraldHover hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-emerald transition-all transform hover:-translate-y-0.5">
                                     Check Trip Feasibility
                                 </button>
-                                <button type="button" id="reset-trip-btn" class="inline-flex items-center justify-center px-6 py-3 border border-slate-200 text-sm font-bold rounded-xl text-brand-slateMuted bg-white hover:bg-slate-50 hover:text-brand-slateDark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-teal transition-all">
+                                <button type="button" id="reset-trip-btn"
+                                    class="inline-flex items-center justify-center px-6 py-3 border border-slate-200 text-sm font-bold rounded-xl text-brand-slateMuted bg-white hover:bg-slate-50 hover:text-brand-slateDark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-teal transition-all">
                                     Reset
                                 </button>
                             </div>
                             <!-- Trip Success Notification -->
-                            <div id="trip-success-msg" class="hidden mt-4 p-3 bg-green-50 border border-green-200 rounded-xl flex items-center space-x-2 transition-all opacity-0">
-                                <svg class="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                                <span class="text-sm font-medium text-green-800">Trip analysis completed successfully.</span>
+                            <div id="trip-success-msg"
+                                class="hidden mt-4 p-3 bg-green-50 border border-green-200 rounded-xl flex items-center space-x-2 transition-all opacity-0">
+                                <svg class="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-sm font-medium text-green-800">Trip analysis completed
+                                    successfully.</span>
                             </div>
                         </form>
                     </div>
@@ -561,21 +587,29 @@
                     <!-- Results and Last Check Container -->
                     <div class="space-y-6">
                         <!-- Result Card -->
-                        <div id="trip-result-card" class="hidden bg-white rounded-2xl p-8 border border-slate-100 shadow-premium transition-all duration-500 transform opacity-0 translate-y-4">
-                            <h3 class="text-xl font-bold text-brand-emerald font-display mb-6 border-b border-slate-100 pb-4">Trip Analysis</h3>
-                            
+                        <div id="trip-result-card"
+                            class="hidden bg-white rounded-2xl p-8 border border-slate-100 shadow-premium transition-all duration-500 transform opacity-0 translate-y-4">
+                            <h3
+                                class="text-xl font-bold text-brand-emerald font-display mb-6 border-b border-slate-100 pb-4">
+                                Trip Analysis</h3>
+
                             <div class="space-y-4 mb-6">
                                 <div class="flex justify-between items-center">
-                                    <span class="text-sm font-medium text-brand-slateMuted">Available Driving Range</span>
-                                    <span id="result-available-range" class="text-lg font-bold text-brand-slateDark">0 km</span>
+                                    <span class="text-sm font-medium text-brand-slateMuted">Available Driving
+                                        Range</span>
+                                    <span id="result-available-range" class="text-lg font-bold text-brand-slateDark">0
+                                        km</span>
                                 </div>
                                 <div class="flex justify-between items-center">
                                     <span class="text-sm font-medium text-brand-slateMuted">Destination Distance</span>
-                                    <span id="result-destination" class="text-lg font-bold text-brand-slateDark">0 km</span>
+                                    <span id="result-destination" class="text-lg font-bold text-brand-slateDark">0
+                                        km</span>
                                 </div>
                                 <div class="flex justify-between items-center">
-                                    <span class="text-sm font-medium text-brand-slateMuted">Est. Remaining Battery</span>
-                                    <span id="result-remaining-battery" class="text-lg font-bold text-brand-slateDark">0%</span>
+                                    <span class="text-sm font-medium text-brand-slateMuted">Est. Remaining
+                                        Battery</span>
+                                    <span id="result-remaining-battery"
+                                        class="text-lg font-bold text-brand-slateDark">0%</span>
                                 </div>
                             </div>
 
@@ -586,28 +620,37 @@
                                 <span id="trip-status-text" class="font-bold text-sm"></span>
                             </div>
 
-                            <div id="charging-recommendation" class="hidden p-4 bg-amber-50 border border-amber-200 rounded-xl">
+                            <div id="charging-recommendation"
+                                class="hidden p-4 bg-amber-50 border border-amber-200 rounded-xl">
                                 <div class="flex items-start space-x-3">
-                                    <svg class="h-5 w-5 text-amber-600 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                    <svg class="h-5 w-5 text-amber-600 mt-0.5" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                                     </svg>
-                                    <p class="text-sm font-medium text-amber-800">Charging stop recommended before starting this trip.</p>
+                                    <p class="text-sm font-medium text-amber-800">Charging stop recommended before
+                                        starting this trip.</p>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Last Trip Check Card -->
-                        <div id="last-trip-card" class="hidden bg-brand-slateBg rounded-2xl p-6 border border-slate-200 shadow-sm transition-all duration-300">
+                        <div id="last-trip-card"
+                            class="hidden bg-brand-slateBg rounded-2xl p-6 border border-slate-200 shadow-sm transition-all duration-300">
                             <div class="flex items-center space-x-2 mb-4">
-                                <svg class="w-5 h-5 text-brand-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                <svg class="w-5 h-5 text-brand-teal" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                <h3 class="text-sm font-bold text-brand-slateDark uppercase tracking-wider">Last Trip Check</h3>
+                                <h3 class="text-sm font-bold text-brand-slateDark uppercase tracking-wider">Last Trip
+                                    Check</h3>
                             </div>
                             <div class="grid grid-cols-2 gap-4">
                                 <div>
                                     <p class="text-xs text-brand-slateMuted">Target Distance</p>
-                                    <p id="last-trip-distance" class="text-sm font-bold text-brand-slateDark mt-0.5"></p>
+                                    <p id="last-trip-distance" class="text-sm font-bold text-brand-slateDark mt-0.5">
+                                    </p>
                                 </div>
                                 <div>
                                     <p class="text-xs text-brand-slateMuted">Status</p>
@@ -627,33 +670,46 @@
                 <!-- Section Header -->
                 <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
                     <h2 class="text-xs font-bold uppercase tracking-widest text-brand-teal">Maintenance</h2>
-                    <p class="text-3xl sm:text-4xl font-bold tracking-tight text-brand-emerald font-display">EV Maintenance Tracker</p>
-                    <p class="text-base text-brand-slateMuted">Track maintenance activities, service schedules, battery inspections, tire rotations, brake checks, and software updates to keep your EV healthy.</p>
+                    <p class="text-3xl sm:text-4xl font-bold tracking-tight text-brand-emerald font-display">EV
+                        Maintenance Tracker</p>
+                    <p class="text-base text-brand-slateMuted">Track maintenance activities, service schedules, battery
+                        inspections, tire rotations, brake checks, and software updates to keep your EV healthy.</p>
                 </div>
 
                 <!-- Maintenance Dashboard -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-premium flex items-center space-x-4">
+                    <div
+                        class="bg-white rounded-2xl p-6 border border-slate-100 shadow-premium flex items-center space-x-4">
                         <div class="bg-brand-tealLight p-3 rounded-xl text-brand-emerald">
-                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                            </svg>
                         </div>
                         <div>
                             <p class="text-sm font-medium text-brand-slateMuted">Total Records</p>
                             <p id="dash-total" class="text-2xl font-bold text-brand-slateDark">0</p>
                         </div>
                     </div>
-                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-premium flex items-center space-x-4">
+                    <div
+                        class="bg-white rounded-2xl p-6 border border-slate-100 shadow-premium flex items-center space-x-4">
                         <div class="bg-amber-50 p-3 rounded-xl text-amber-600">
-                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
                         </div>
                         <div>
                             <p class="text-sm font-medium text-brand-slateMuted">Pending Services</p>
                             <p id="dash-pending" class="text-2xl font-bold text-brand-slateDark">0</p>
                         </div>
                     </div>
-                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-premium flex items-center space-x-4">
+                    <div
+                        class="bg-white rounded-2xl p-6 border border-slate-100 shadow-premium flex items-center space-x-4">
                         <div class="bg-green-50 p-3 rounded-xl text-green-600">
-                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
                         </div>
                         <div>
                             <p class="text-sm font-medium text-brand-slateMuted">Completed Services</p>
@@ -665,23 +721,30 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                     <!-- Form Container -->
                     <div class="lg:col-span-4 bg-white rounded-2xl p-8 border border-slate-100 shadow-premium">
-                        <h3 class="text-xl font-bold text-brand-emerald font-display mb-6" id="mt-form-title">Add Record</h3>
+                        <h3 class="text-xl font-bold text-brand-emerald font-display mb-6" id="mt-form-title">Add Record
+                        </h3>
                         <form id="maintenance-form" class="space-y-5">
                             <input type="hidden" id="mt-id" value="">
-                            
+
                             <!-- Vehicle Name -->
                             <div>
-                                <label for="mt-vehicle" class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Vehicle Name *</label>
+                                <label for="mt-vehicle"
+                                    class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Vehicle
+                                    Name *</label>
                                 <input type="text" id="mt-vehicle" required
                                     class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent bg-brand-slateBg text-brand-slateDark text-sm transition-all"
                                     placeholder="e.g. Tata Nexon EV">
-                                <p id="err-vehicle" class="hidden text-xs text-red-500 mt-1">Vehicle name is required.</p>
+                                <p id="err-vehicle" class="hidden text-xs text-red-500 mt-1">Vehicle name is required.
+                                </p>
                             </div>
 
                             <!-- Service Type -->
                             <div>
-                                <label for="mt-type" class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Service Type *</label>
-                                <select id="mt-type" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent bg-brand-slateBg text-brand-slateDark text-sm transition-all appearance-none">
+                                <label for="mt-type"
+                                    class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Service
+                                    Type *</label>
+                                <select id="mt-type" required
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent bg-brand-slateBg text-brand-slateDark text-sm transition-all appearance-none">
                                     <option value="" disabled selected>Select a service</option>
                                     <option value="Battery Inspection">Battery Inspection</option>
                                     <option value="Tire Rotation">Tire Rotation</option>
@@ -695,7 +758,9 @@
 
                             <!-- Service Date -->
                             <div>
-                                <label for="mt-date" class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Service Date *</label>
+                                <label for="mt-date"
+                                    class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Service
+                                    Date *</label>
                                 <input type="date" id="mt-date" required
                                     class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent bg-brand-slateBg text-brand-slateDark text-sm transition-all">
                                 <p id="err-date" class="hidden text-xs text-red-500 mt-1">Service date is required.</p>
@@ -703,7 +768,9 @@
 
                             <!-- Cost -->
                             <div>
-                                <label for="mt-cost" class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Cost (₹) *</label>
+                                <label for="mt-cost"
+                                    class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Cost
+                                    (₹) *</label>
                                 <input type="number" id="mt-cost" min="0" step="0.01" required value="0"
                                     class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent bg-brand-slateBg text-brand-slateDark text-sm transition-all">
                                 <p id="err-cost" class="hidden text-xs text-red-500 mt-1">Cost cannot be negative.</p>
@@ -711,8 +778,11 @@
 
                             <!-- Status -->
                             <div>
-                                <label for="mt-status" class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Status *</label>
-                                <select id="mt-status" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent bg-brand-slateBg text-brand-slateDark text-sm transition-all appearance-none">
+                                <label for="mt-status"
+                                    class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Status
+                                    *</label>
+                                <select id="mt-status" required
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent bg-brand-slateBg text-brand-slateDark text-sm transition-all appearance-none">
                                     <option value="Pending">Pending</option>
                                     <option value="Completed">Completed</option>
                                 </select>
@@ -720,7 +790,8 @@
 
                             <!-- Notes -->
                             <div>
-                                <label for="mt-notes" class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Notes</label>
+                                <label for="mt-notes"
+                                    class="block text-xs font-bold uppercase tracking-wider text-brand-slateMuted mb-2">Notes</label>
                                 <textarea id="mt-notes" rows="3" maxlength="200"
                                     class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent bg-brand-slateBg text-brand-slateDark text-sm transition-all"
                                     placeholder="Optional details..."></textarea>
@@ -731,18 +802,26 @@
 
                             <!-- Action Buttons -->
                             <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                                <button type="submit" id="mt-submit-btn" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 border border-transparent text-sm font-bold rounded-xl text-white bg-brand-emerald hover:bg-brand-emeraldHover hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-emerald transition-all">
+                                <button type="submit" id="mt-submit-btn"
+                                    class="flex-1 inline-flex items-center justify-center px-4 py-2.5 border border-transparent text-sm font-bold rounded-xl text-white bg-brand-emerald hover:bg-brand-emeraldHover hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-emerald transition-all">
                                     Save Record
                                 </button>
-                                <button type="button" id="mt-cancel-btn" class="hidden inline-flex items-center justify-center px-4 py-2.5 border border-slate-200 text-sm font-bold rounded-xl text-brand-slateMuted bg-white hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-teal transition-all">
+                                <button type="button" id="mt-cancel-btn"
+                                    class="hidden inline-flex items-center justify-center px-4 py-2.5 border border-slate-200 text-sm font-bold rounded-xl text-brand-slateMuted bg-white hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-teal transition-all">
                                     Cancel
                                 </button>
                             </div>
-                            
+
                             <!-- Success Message -->
-                            <div id="mt-success-msg" class="hidden p-3 bg-green-50 border border-green-200 rounded-xl flex items-center space-x-2 transition-all opacity-0">
-                                <svg class="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                                <span class="text-sm font-medium text-green-800" id="mt-success-text">Record saved!</span>
+                            <div id="mt-success-msg"
+                                class="hidden p-3 bg-green-50 border border-green-200 rounded-xl flex items-center space-x-2 transition-all opacity-0">
+                                <svg class="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-sm font-medium text-green-800" id="mt-success-text">Record
+                                    saved!</span>
                             </div>
                         </form>
                     </div>
@@ -752,18 +831,26 @@
                         <div class="flex justify-between items-center mb-2">
                             <h3 class="text-xl font-bold text-brand-emerald font-display">Maintenance Log</h3>
                             <!-- Clear All Records Button -->
-                            <button type="button" id="mt-clear-all-btn" class="hidden inline-flex items-center justify-center px-3 py-1.5 border border-red-200 text-xs font-bold rounded-lg text-red-600 bg-red-50 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-all">
+                            <button type="button" id="mt-clear-all-btn"
+                                class="hidden inline-flex items-center justify-center px-3 py-1.5 border border-red-200 text-xs font-bold rounded-lg text-red-600 bg-red-50 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-all">
                                 Clear All
                             </button>
                         </div>
 
                         <!-- Empty State -->
-                        <div id="mt-empty-state" class="bg-white rounded-2xl p-12 border border-slate-100 shadow-premium text-center transition-all">
-                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-slateBg mb-4 text-brand-slateMuted">
-                                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                        <div id="mt-empty-state"
+                            class="bg-white rounded-2xl p-12 border border-slate-100 shadow-premium text-center transition-all">
+                            <div
+                                class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-slateBg mb-4 text-brand-slateMuted">
+                                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                </svg>
                             </div>
                             <h4 class="text-lg font-bold text-brand-slateDark mb-1">No maintenance records found</h4>
-                            <p class="text-sm text-brand-slateMuted">Add your first record using the form to start tracking.</p>
+                            <p class="text-sm text-brand-slateMuted">Add your first record using the form to start
+                                tracking.</p>
                         </div>
 
                         <!-- Records Container -->
@@ -806,7 +893,8 @@
                     <h3>Why EV Owners Need EcoPilot</h3>
                     <p>
                         Unlike internal combustion vehicles that have decades of fuel station networks, EV range is
-                        heavily influenced by ambient thermal factors, driving styles, and many more variables. EcoPilot synthesizes external metadata to alleviate range anxiety by planning
+                        heavily influenced by ambient thermal factors, driving styles, and many more variables. EcoPilot
+                        synthesizes external metadata to alleviate range anxiety by planning
                         optimal charge-stop routes automatically.
                     </p>
 
@@ -1527,7 +1615,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // ============================================================
-            // EXISTING: Mobile Navigation Toggle
+            // Navigation Handlers (Mobile Toggle & Smooth Scroll)
             // ============================================================
             const mobileMenuBtn = document.getElementById('mobile-menu-button');
             const mobileMenu = document.getElementById('mobile-menu');
@@ -1909,11 +1997,11 @@
             const distanceInput = document.getElementById('destination-distance');
             const calcBtn = document.getElementById('calc-trip-btn');
             const resetBtn = document.getElementById('reset-trip-btn');
-            
+
             const batteryError = document.getElementById('battery-error');
             const rangeError = document.getElementById('range-error');
             const distanceError = document.getElementById('distance-error');
-            
+
             const resultCard = document.getElementById('trip-result-card');
             const resAvailableRange = document.getElementById('result-available-range');
             const resDestination = document.getElementById('result-destination');
@@ -1922,19 +2010,18 @@
             const statusIcon = document.getElementById('trip-status-icon');
             const statusText = document.getElementById('trip-status-text');
             const chargingRec = document.getElementById('charging-recommendation');
-            
+
             const lastTripCard = document.getElementById('last-trip-card');
             const lastTripDistance = document.getElementById('last-trip-distance');
             const lastTripStatus = document.getElementById('last-trip-status');
 
-            // Validation Helper
+            // Validate user inputs before calculating the trip feasibility
             const validateInputs = () => {
                 let isValid = true;
                 const battery = parseFloat(batteryInput.value);
                 const range = parseFloat(rangeInput.value);
                 const distance = parseFloat(distanceInput.value);
 
-                // Reset Errors
                 batteryError.classList.add('hidden');
                 rangeError.classList.add('hidden');
                 distanceError.classList.add('hidden');
@@ -1960,7 +2047,7 @@
                 return { isValid, battery, range, distance };
             };
 
-            // Load last trip from local storage
+            // Retrieve and display the last planned trip from local storage
             const loadLastTrip = () => {
                 const lastTripData = localStorage.getItem('ecoPilot_lastTrip');
                 if (lastTripData) {
@@ -1981,27 +2068,25 @@
                 }
             };
 
-            // Initial load
-            if(lastTripCard) loadLastTrip();
+            if (lastTripCard) loadLastTrip();
 
-            // Calculate functionality
+            // Handle trip feasibility calculation
             if (calcBtn) {
                 calcBtn.addEventListener('click', () => {
                     const { isValid, battery, range, distance } = validateInputs();
-                    
+
                     if (!isValid) return;
 
-                    // Calculation logic
+                    // Calculate remaining range based on input data
                     const availableRange = (battery / 100) * range;
                     const isPossible = availableRange >= distance;
-                    
+
                     let remainingBatteryPercentage = 0;
                     if (isPossible) {
                         const batteryUsed = (distance / range) * 100;
                         remainingBatteryPercentage = battery - batteryUsed;
                     }
 
-                    // Display Results
                     resAvailableRange.textContent = `${availableRange.toFixed(1)} km`;
                     resDestination.textContent = `${distance.toFixed(1)} km`;
                     resRemainingBattery.textContent = isPossible ? `${remainingBatteryPercentage.toFixed(1)}%` : '0%';
@@ -2018,13 +2103,12 @@
                         chargingRec.classList.remove('hidden');
                     }
 
-                    // Show Card with animation
                     resultCard.classList.remove('hidden');
                     setTimeout(() => {
                         resultCard.classList.remove('opacity-0', 'translate-y-4');
                     }, 50);
 
-                    // Save to LocalStorage
+                    // Persist trip details to LocalStorage for future visits
                     const tripData = {
                         battery,
                         range,
@@ -2033,11 +2117,10 @@
                         availableRange
                     };
                     localStorage.setItem('ecoPilot_lastTrip', JSON.stringify(tripData));
-                    
-                    // Update Last Trip Card immediately
+
                     loadLastTrip();
 
-                    // Show temporary success message
+                    // Display transient success notification
                     const tripSuccessMsg = document.getElementById('trip-success-msg');
                     if (tripSuccessMsg) {
                         tripSuccessMsg.classList.remove('hidden');
@@ -2050,13 +2133,13 @@
                 });
             }
 
-            // Reset functionality
+            // Clear all inputs and hide the result card
             if (resetBtn) {
                 resetBtn.addEventListener('click', () => {
                     batteryInput.value = '';
                     rangeInput.value = '';
                     distanceInput.value = '';
-                    
+
                     batteryError.classList.add('hidden');
                     rangeError.classList.add('hidden');
                     distanceError.classList.add('hidden');
@@ -2076,9 +2159,9 @@
     <!-- EV Maintenance Tracker Logic -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Form Elements
+            // Initialize Maintenance Tracker DOM Elements
             const form = document.getElementById('maintenance-form');
-            if(!form) return;
+            if (!form) return;
 
             const idInput = document.getElementById('mt-id');
             const vehicleInput = document.getElementById('mt-vehicle');
@@ -2087,8 +2170,7 @@
             const costInput = document.getElementById('mt-cost');
             const statusInput = document.getElementById('mt-status');
             const notesInput = document.getElementById('mt-notes');
-            
-            // UI Elements
+
             const notesCount = document.getElementById('mt-notes-count');
             const typeRecommendation = document.getElementById('mt-recommendation');
             const cancelBtn = document.getElementById('mt-cancel-btn');
@@ -2096,15 +2178,13 @@
             const formTitle = document.getElementById('mt-form-title');
             const successMsg = document.getElementById('mt-success-msg');
             const successText = document.getElementById('mt-success-text');
-            
-            // Dashboard & List Elements
+
             const dashTotal = document.getElementById('dash-total');
             const dashPending = document.getElementById('dash-pending');
             const dashCompleted = document.getElementById('dash-completed');
             const emptyState = document.getElementById('mt-empty-state');
             const recordsList = document.getElementById('mt-records-list');
 
-            // Errors
             const errVehicle = document.getElementById('err-vehicle');
             const errType = document.getElementById('err-type');
             const errDate = document.getElementById('err-date');
@@ -2121,10 +2201,10 @@
                 'General Service': 'Recommended annually'
             };
 
-            // Helpers
+            // LocalStorage Data Management Helpers
             const getRecords = () => JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
             const saveRecords = (records) => localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-            
+
             const showSuccess = (msg) => {
                 successText.textContent = msg;
                 successMsg.classList.remove('hidden');
@@ -2143,7 +2223,7 @@
                 cancelBtn.classList.add('hidden');
                 typeRecommendation.classList.add('hidden');
                 notesCount.textContent = '0/200';
-                
+
                 // Clear errors
                 errVehicle.classList.add('hidden');
                 errType.classList.add('hidden');
@@ -2152,13 +2232,13 @@
                 [vehicleInput, typeInput, dateInput, costInput].forEach(el => el.classList.remove('border-red-500'));
             };
 
-            // Event 1: input event (Notes character count)
+            // Update character count for the notes field
             notesInput.addEventListener('input', (e) => {
                 const len = e.target.value.length;
                 notesCount.textContent = `${len}/200`;
             });
 
-            // Event 2: change event (Service type recommendation)
+            // Provide real-time recommendations based on selected service type
             typeInput.addEventListener('change', (e) => {
                 const selected = e.target.value;
                 if (recommendations[selected]) {
@@ -2169,13 +2249,13 @@
                 }
             });
 
-            // Cancel Edit
+            // Discard ongoing edits and reset the form to its default state
             cancelBtn.addEventListener('click', resetForm);
 
-            // Validation
+            // Validate form fields to ensure all required data is present
             const validateForm = () => {
                 let isValid = true;
-                
+
                 errVehicle.classList.add('hidden');
                 errType.classList.add('hidden');
                 errDate.classList.add('hidden');
@@ -2203,14 +2283,14 @@
                     costInput.classList.add('border-red-500');
                     isValid = false;
                 }
-                
+
                 return isValid;
             };
 
-            // Event 4: submit event (Save / Update)
+            // Process form submission to either create a new record or update an existing one
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
-                
+
                 if (!validateForm()) return;
 
                 const records = getRecords();
@@ -2229,10 +2309,10 @@
                     // Update
                     const index = records.findIndex(r => r.id === currentId);
                     if (index !== -1) {
-                        records[index] = { 
-                            ...records[index], 
-                            ...recordData, 
-                            updatedAt: new Date().toLocaleString() 
+                        records[index] = {
+                            ...records[index],
+                            ...recordData,
+                            updatedAt: new Date().toLocaleString()
                         };
                         showSuccess('Record updated successfully');
                     }
@@ -2252,26 +2332,26 @@
                 renderRecords();
             });
 
-            // READ: Render records
+            // Update the dashboard statistics and render the maintenance log
             const renderRecords = () => {
                 const records = getRecords();
-                
+
                 // Update Dashboard
                 dashTotal.textContent = records.length;
                 dashPending.textContent = records.filter(r => r.status === 'Pending').length;
                 dashCompleted.textContent = records.filter(r => r.status === 'Completed').length;
 
                 const clearAllBtn = document.getElementById('mt-clear-all-btn');
-                
+
                 if (records.length === 0) {
                     emptyState.classList.remove('hidden');
                     recordsList.classList.add('hidden');
-                    if(clearAllBtn) clearAllBtn.classList.add('hidden');
+                    if (clearAllBtn) clearAllBtn.classList.add('hidden');
                 } else {
                     emptyState.classList.add('hidden');
                     recordsList.classList.remove('hidden');
-                    if(clearAllBtn) clearAllBtn.classList.remove('hidden');
-                    
+                    if (clearAllBtn) clearAllBtn.classList.remove('hidden');
+
                     // Sort descending by date
                     records.sort((a, b) => new Date(b.serviceDate) - new Date(a.serviceDate));
 
@@ -2301,7 +2381,7 @@
                 }
             };
 
-            // Make these global for inline onclick
+            // Expose edit and delete functions globally for inline HTML event handlers
             window.editMaintenanceRecord = (id) => {
                 const records = getRecords();
                 const record = records.find(r => r.id === id);
@@ -2332,12 +2412,12 @@
             };
 
             window.deleteMaintenanceRecord = (id) => {
-                if(confirm('Are you sure you want to delete this maintenance record?')) {
+                if (confirm('Are you sure you want to delete this maintenance record?')) {
                     const records = getRecords().filter(r => r.id !== id);
                     saveRecords(records);
                     showSuccess('Record deleted');
                     renderRecords();
-                    if(idInput.value === id) resetForm(); // reset if editing the deleted record
+                    if (idInput.value === id) resetForm(); // reset if editing the deleted record
                 }
             };
 
@@ -2358,5 +2438,146 @@
             renderRecords();
         });
     </script>
+    <!-- Lab Exercise: Event Handling (Mouseover, Mouseout, Focus, Blur) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ============================================================
+            // 1. Mouseover and Mouseout Events on Feature Cards
+            // ============================================================
+            const featureCards = document.querySelectorAll('#features .group');
+
+            featureCards.forEach(card => {
+                // Save original styles to restore them later
+                const originalBoxShadow = card.style.boxShadow;
+                const originalBorderColor = card.style.borderColor;
+                const originalTransform = card.style.transform;
+
+                // Create and append the helper message immediately to reserve layout space (hidden via opacity-0)
+                const msg = document.createElement('div');
+                msg.className = 'feature-hover-msg text-xs font-semibold text-brand-emerald mt-auto pt-3 border-t border-brand-teal/20 transition-opacity duration-300 opacity-0';
+
+                // Determine contextual message based on the feature's title
+                const title = card.querySelector('h3').textContent;
+                let text = 'Discover more about this feature.';
+                if (title.includes('Trip Planning')) text = 'Plan EV trips efficiently.';
+                else if (title.includes('Maintenance')) text = 'Track maintenance history.';
+                else if (title.includes('Battery Monitoring')) text = 'Monitor real-time battery stats.';
+                else if (title.includes('Charging Station')) text = 'Find reliable chargers nearby.';
+                else if (title.includes('Health Insights')) text = 'Maximize your battery lifespan.';
+                else if (title.includes('Emergency')) text = 'Get help when you need it.';
+
+                msg.textContent = `✨ ${text}`;
+                card.appendChild(msg);
+
+                // Apply active styles and reveal the helper message on hover
+                card.addEventListener('mouseover', () => {
+                    card.style.boxShadow = '0 25px 50px -12px rgba(6, 78, 59, 0.25)';
+                    card.style.borderColor = '#0d9488';
+                    card.style.transform = 'translateY(-4px)';
+                    msg.classList.remove('opacity-0');
+                });
+
+                // Revert styles and hide the helper message when the mouse leaves the card entirely
+                card.addEventListener('mouseout', (e) => {
+                    if (!card.contains(e.relatedTarget)) {
+                        card.style.boxShadow = originalBoxShadow;
+                        card.style.borderColor = originalBorderColor;
+                        card.style.transform = originalTransform;
+                        msg.classList.add('opacity-0');
+                    }
+                });
+            });
+
+            // ============================================================
+            // 2. Focus and Blur Events on Maintenance Tracker Inputs
+            // ============================================================
+            const maintenanceForm = document.getElementById('maintenance-form');
+            if (maintenanceForm) {
+                const formInputs = maintenanceForm.querySelectorAll('input:not([type="hidden"]), select, textarea');
+                const typeRecommendation = document.getElementById('mt-recommendation');
+
+                formInputs.forEach(input => {
+                    const fieldName = input.id.replace('mt-', '');
+                    
+                    // Reuse existing validation element if it exists in the DOM
+                    let validationText = document.getElementById(`err-${fieldName}`);
+
+                    // Generate contextual helper text dynamically
+                    const helperText = document.createElement('p');
+                    helperText.className = 'input-helper-text text-xs text-brand-teal mt-1 font-medium hidden transition-opacity duration-200 opacity-0';
+
+                    let msg = 'Please enter a valid value.';
+                    if (input.id === 'mt-vehicle') msg = 'Enter the vehicle model or name.';
+                    else if (input.id === 'mt-type') msg = 'Select the maintenance type.';
+                    else if (input.id === 'mt-date') msg = 'Choose the date of service.';
+                    else if (input.id === 'mt-cost') msg = 'Enter the total cost in ₹.';
+                    else if (input.id === 'mt-status') msg = 'Set the current status of the service.';
+                    else if (input.id === 'mt-notes') msg = 'Add any additional details (optional).';
+
+                    helperText.textContent = `💡 ${msg}`;
+                    input.parentNode.insertBefore(helperText, input.nextSibling);
+
+                    // Logic to ensure only one contextual message is visible at a time
+                    const updateMessages = (isFocused) => {
+                        const hasValue = input.value.trim() !== '';
+                        const isRequired = input.hasAttribute('required');
+
+                        // Hide all messages initially to prevent conflicts
+                        helperText.classList.add('hidden', 'opacity-0');
+                        if (validationText) validationText.classList.add('hidden');
+                        if (input.id === 'mt-type' && typeRecommendation) typeRecommendation.classList.add('hidden');
+
+                        if (isFocused) {
+                            if (!hasValue) {
+                                // Show helper if empty and focused
+                                helperText.classList.remove('hidden');
+                                setTimeout(() => helperText.classList.remove('opacity-0'), 10);
+                            } else if (input.id === 'mt-type' && typeRecommendation && typeRecommendation.textContent) {
+                                // Valid selection made, display only recommendation
+                                typeRecommendation.classList.remove('hidden');
+                            }
+                        } else {
+                            if (!hasValue && isRequired) {
+                                // Empty and required on blur -> show validation error
+                                if (validationText) validationText.classList.remove('hidden');
+                                input.classList.add('border-red-500');
+                            } else if (hasValue) {
+                                // Valid value -> ensure error styling is removed and show recommendation if applicable
+                                input.classList.remove('border-red-500');
+                                if (input.id === 'mt-type' && typeRecommendation && typeRecommendation.textContent) {
+                                    typeRecommendation.classList.remove('hidden');
+                                }
+                            }
+                        }
+                    };
+
+                    // Enhance field visibility and update messages on focus
+                    input.addEventListener('focus', () => {
+                        input.classList.add('ring-2', 'ring-brand-emerald', 'bg-brand-tealLight/30');
+                        input.classList.remove('border-red-500');
+                        updateMessages(true);
+                    });
+
+                    // React to user typing or selecting immediately
+                    input.addEventListener('input', () => {
+                        setTimeout(() => updateMessages(document.activeElement === input), 0);
+                    });
+                    
+                    if (input.tagName === 'SELECT') {
+                        input.addEventListener('change', () => {
+                            setTimeout(() => updateMessages(document.activeElement === input), 0);
+                        });
+                    }
+
+                    // Remove active styles and evaluate blur conditions
+                    input.addEventListener('blur', () => {
+                        input.classList.remove('ring-2', 'ring-brand-emerald', 'bg-brand-tealLight/30');
+                        updateMessages(false);
+                    });
+                });
+            }
+        });
+    </script>
 </body>
+
 </html>
