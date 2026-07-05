@@ -1,0 +1,24 @@
+{
+  "name": "ecopilot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shiva-a-karthik/Full-Stack-Development-Lab.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/shiva-a-karthik/Full-Stack-Development-Lab/issues"
+  },
+  "homepage": "https://github.com/shiva-a-karthik/Full-Stack-Development-Lab#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
