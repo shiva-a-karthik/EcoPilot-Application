@@ -54,6 +54,7 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
+            background: #f8fafc;
         }
 
         h1,
@@ -63,6 +64,64 @@
         h5,
         h6 {
             font-family: 'Outfit', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::selection {
+            background: rgba(13, 148, 136, 0.2);
+            color: #064e3b;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-orb {
+            animation: floatSoft 6s ease-in-out infinite;
+        }
+
+        .hero-card {
+            animation: floatCard 4.5s ease-in-out infinite;
+        }
+
+        .hero-card.delay-2 {
+            animation-delay: 1.2s;
+        }
+
+        .hero-card.delay-3 {
+            animation-delay: 2s;
+        }
+
+        @keyframes floatSoft {
+            0%,
+            100% {
+                transform: translateY(0px) scale(1);
+            }
+
+            50% {
+                transform: translateY(-12px) scale(1.02);
+            }
+        }
+
+        @keyframes floatCard {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
         }
 
         /* Custom scrollbar matching the Emerald theme */
@@ -81,6 +140,19 @@
 
         ::-webkit-scrollbar-thumb:hover {
             background: #0d9488;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal,
+            .hero-orb,
+            .hero-card {
+                transition: none;
+                animation: none;
+            }
         }
     </style>
 </head>
@@ -111,25 +183,29 @@
             </a>
 
             <!-- Desktop Links -->
-            <div class="hidden md:flex items-center space-x-8">
+            <div class="hidden md:flex items-center space-x-7">
                 <a href="#home"
                     class="text-sm font-medium text-brand-slateMuted hover:text-brand-emerald focus:outline-none focus:text-brand-emerald transition-colors duration-200">Home</a>
                 <a href="#features"
                     class="text-sm font-medium text-brand-slateMuted hover:text-brand-emerald focus:outline-none focus:text-brand-emerald transition-colors duration-200">Features</a>
+                <a href="#how-it-works"
+                    class="text-sm font-medium text-brand-slateMuted hover:text-brand-emerald focus:outline-none focus:text-brand-emerald transition-colors duration-200">How It Works</a>
                 <a href="#about"
                     class="text-sm font-medium text-brand-slateMuted hover:text-brand-emerald focus:outline-none focus:text-brand-emerald transition-colors duration-200">About</a>
-                <a href="#future-scope"
-                    class="text-sm font-medium text-brand-slateMuted hover:text-brand-emerald focus:outline-none focus:text-brand-emerald transition-colors duration-200">Services</a>
                 <a href="#contact"
                     class="text-sm font-medium text-brand-slateMuted hover:text-brand-emerald focus:outline-none focus:text-brand-emerald transition-colors duration-200">Contact</a>
             </div>
 
-            <!-- Header Action Button (Desktop Only) -->
-            <div class="hidden md:block">
+            <!-- Header Action Buttons (Desktop Only) -->
+            <div class="hidden md:flex items-center gap-3">
                 <a href="/login"
-                    class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-semibold rounded-xl text-white bg-brand-emerald hover:bg-brand-emeraldHover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-emerald transition-all shadow-sm hover:scale-105 active:scale-95">
-                    Get Started
+                    class="inline-flex items-center justify-center px-4 py-2 border border-slate-200 text-sm font-semibold rounded-xl text-brand-emerald bg-white hover:bg-slate-50 transition-all shadow-sm">
+                    Login
                 </a>
+                <button type="button" id="register-nav-btn" data-open-signup
+                    class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-semibold rounded-xl text-white bg-brand-emerald hover:bg-brand-emeraldHover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-emerald transition-all shadow-sm hover:scale-105 active:scale-95">
+                    Register
+                </button>
             </div>
 
             <!-- Hamburger Button (Mobile Only) -->
@@ -153,15 +229,18 @@
                     class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-brand-slateMuted hover:text-brand-emerald hover:bg-brand-tealLight transition-colors">Home</a>
                 <a href="#features"
                     class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-brand-slateMuted hover:text-brand-emerald hover:bg-brand-tealLight transition-colors">Features</a>
+                <a href="#how-it-works"
+                    class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-brand-slateMuted hover:text-brand-emerald hover:bg-brand-tealLight transition-colors">How It Works</a>
                 <a href="#about"
                     class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-brand-slateMuted hover:text-brand-emerald hover:bg-brand-tealLight transition-colors">About</a>
-                <a href="#future-scope"
-                    class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-brand-slateMuted hover:text-brand-emerald hover:bg-brand-tealLight transition-colors">Services</a>
                 <a href="#contact"
                     class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-brand-slateMuted hover:text-brand-emerald hover:bg-brand-tealLight transition-colors">Contact</a>
-                <a href="/login"
-                    class="block w-full text-center px-4 py-2.5 mt-4 text-base font-semibold text-white bg-brand-emerald hover:bg-brand-emeraldHover rounded-xl transition-all hover:scale-[1.02] active:scale-[0.98]">Get
-                    Started</a>
+                <div class="grid grid-cols-2 gap-3 pt-3">
+                    <a href="/login"
+                        class="block w-full text-center px-4 py-2.5 text-base font-semibold text-brand-emerald bg-white border border-slate-200 rounded-xl transition-all">Login</a>
+                    <button type="button" data-open-signup
+                        class="block w-full text-center px-4 py-2.5 text-base font-semibold text-white bg-brand-emerald hover:bg-brand-emeraldHover rounded-xl transition-all">Register</button>
+                </div>
             </div>
         </div>
     </header>
@@ -170,142 +249,104 @@
 
         <!-- HERO SECTION -->
         <section id="home"
-            class="relative overflow-hidden bg-gradient-to-b from-brand-tealLight via-white to-brand-slateBg pt-16 pb-20 lg:pt-24 lg:pb-28">
+            class="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,_rgba(13,148,136,0.15),_transparent_35%),linear-gradient(135deg,_#f0fdfa_0%,_#ffffff_45%,_#f8fafc_100%)] pt-20 pb-24 lg:pt-28 lg:pb-32">
+            <div class="absolute inset-0 bg-[linear-gradient(120deg,transparent_0%,rgba(255,255,255,0.35)_50%,transparent_100%)] opacity-70"></div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-
-                    <!-- Left Hero Content -->
-                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="lg:col-span-7 space-y-7 text-center lg:text-left reveal">
                         <div
-                            class="inline-flex items-center space-x-2 px-3 py-1 bg-brand-teal/10 rounded-full border border-brand-teal/20 text-brand-emerald text-sm font-semibold tracking-wide">
-                            <span>⚡ Smart EV Assistant</span>
+                            class="inline-flex items-center space-x-2 px-3 py-1.5 bg-brand-teal/10 rounded-full border border-brand-teal/20 text-brand-emerald text-sm font-semibold tracking-wide">
+                            <span>⚡ Premium EV Management</span>
                         </div>
                         <h1
-                            class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-emerald leading-tight font-display">
-                            Drive Smarter.<br class="hidden sm:inline">
-                            <span
-                                class="bg-gradient-to-r from-brand-emerald to-brand-teal bg-clip-text text-transparent">Charge
-                                Better.</span>
+                            class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-emerald leading-[0.95] font-display">
+                            Manage Your Electric Vehicle Smarter.
                         </h1>
-                        <p class="text-lg text-brand-slateMuted max-w-xl mx-auto lg:mx-0">
-                            EcoPilot is the all-in-one assistant for the modern EV owner. Effortlessly monitor battery
-                            health, discover nearby charging points, map green routes, and track vehicle diagnostics to
-                            ensure an optimal emission-free journey.
+                        <p class="text-lg text-brand-slateMuted max-w-2xl mx-auto lg:mx-0 leading-8">
+                            Stay ahead of charging, maintenance, and travel planning with a calm, elegant dashboard built for modern EV ownership.
                         </p>
-
-                        <!-- CTA Buttons -->
                         <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-2">
                             <a href="/login"
                                 class="inline-flex items-center justify-center px-6 py-3.5 border border-transparent text-base font-bold rounded-xl text-white bg-brand-emerald hover:bg-brand-emeraldHover hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-emerald transition-all transform hover:-translate-y-1 hover:scale-105 active:scale-95">
                                 Get Started
                             </a>
-                            <a href="#about"
+                            <a href="#features"
                                 class="inline-flex items-center justify-center px-6 py-3.5 border border-slate-200 text-base font-bold rounded-xl text-brand-emerald bg-white hover:bg-slate-50 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-teal transition-all">
                                 Learn More
                             </a>
                         </div>
-
-                        <!-- Target User Segment Tags -->
-                        <div class="pt-6 border-t border-slate-200/60 max-w-xl mx-auto lg:mx-0">
+                        <div class="pt-6 border-t border-slate-200/70 max-w-xl mx-auto lg:mx-0">
                             <p class="text-xs font-semibold uppercase tracking-wider text-brand-slateMuted mb-3">
-                                Designed specifically for:</p>
+                                Built for:</p>
                             <div class="flex flex-wrap justify-center lg:justify-start gap-2">
-                                <span
-                                    class="px-3 py-1 text-xs bg-slate-100 text-brand-slateDark font-medium rounded-md">EV
-                                    Car Owners</span>
-                                <span
-                                    class="px-3 py-1 text-xs bg-slate-100 text-brand-slateDark font-medium rounded-md">Scooter
-                                    Riders</span>
-                                <span
-                                    class="px-3 py-1 text-xs bg-slate-100 text-brand-slateDark font-medium rounded-md">First-Time
-                                    Buyers</span>
-                                <span
-                                    class="px-3 py-1 text-xs bg-slate-100 text-brand-slateDark font-medium rounded-md">Long-Distance
-                                    Travelers</span>
+                                <span class="px-3 py-1 text-xs bg-white text-brand-slateDark font-medium rounded-full shadow-sm">EV Car Owners</span>
+                                <span class="px-3 py-1 text-xs bg-white text-brand-slateDark font-medium rounded-full shadow-sm">Scooter Riders</span>
+                                <span class="px-3 py-1 text-xs bg-white text-brand-slateDark font-medium rounded-full shadow-sm">Daily Commuters</span>
+                                <span class="px-3 py-1 text-xs bg-white text-brand-slateDark font-medium rounded-full shadow-sm">Adventure Travelers</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right Hero Illustration (Custom Responsive SVG) -->
-                    <div class="lg:col-span-5 flex justify-center items-center">
-                        <div class="w-full max-w-md lg:max-w-lg aspect-square relative">
-                            <!-- Background decorative glow -->
-                            <div class="absolute inset-0 bg-brand-teal opacity-10 rounded-full blur-3xl"></div>
-
-                            <!-- Premium, eco-themed EV SVG illustration -->
-                            <svg class="relative z-10 w-full h-full text-brand-emerald" viewBox="0 0 500 500"
-                                fill="none" xmlns="http://www.w3.org/2000/svg"
-                                aria-label="Illustration of an electric car linked to a smart charge monitoring dashboard">
-                                <!-- Base Grid Lines -->
-                                <path d="M50 350 H450" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 8" />
-                                <circle cx="250" cy="250" r="180" stroke="#f1f5f9" stroke-width="4" />
-
-                                <!-- Decorative Eco-Shield/Leaf Loop -->
-                                <path d="M120 200 C 150 120, 350 120, 380 200" stroke="url(#tealGradient)"
-                                    stroke-width="3" stroke-linecap="round" />
-                                <path d="M380 300 C 350 380, 150 380, 120 300" stroke="url(#tealGradient)"
-                                    stroke-width="3" stroke-linecap="round" />
-
-                                <!-- Core EV Car Frame Silhouette (Modern) -->
-                                <g transform="translate(110, 210)">
-                                    <!-- Car Body shadow -->
-                                    <path
-                                        d="M40 70 L70 30 C 80 25, 180 25, 190 30 L220 70 C 250 75, 270 90, 270 100 L260 115 H20 C 10 115, 10 85, 40 70 Z"
-                                        fill="#e2e8f0" opacity="0.6" />
-                                    <!-- Car Body Main -->
-                                    <path
-                                        d="M30 65 L65 25 C 75 20, 175 20, 185 25 L220 65 C 245 70, 255 85, 255 95 L250 110 H15 C 5 110, 5 80, 30 65 Z"
-                                        fill="url(#emeraldGradient)" />
-                                    <!-- Windows -->
-                                    <path d="M72 28 H125 V 60 H 45 Z" fill="#ffffff" opacity="0.8" />
-                                    <path d="M135 28 H178 L202 60 H 135 Z" fill="#ffffff" opacity="0.8" />
-                                    <!-- Front Light -->
-                                    <circle cx="240" cy="78" r="6" fill="#fef08a" />
-                                    <!-- Rear Light -->
-                                    <path d="M15 72 H22 V78 H15 Z" fill="#ef4444" />
-                                    <!-- Wheels -->
-                                    <circle cx="60" cy="110" r="24" fill="#1e293b" stroke="#ffffff" stroke-width="4" />
-                                    <circle cx="60" cy="110" r="10" fill="#94a3b8" />
-                                    <circle cx="190" cy="110" r="24" fill="#1e293b" stroke="#ffffff" stroke-width="4" />
-                                    <circle cx="190" cy="110" r="10" fill="#94a3b8" />
-                                    <!-- Hub decoration -->
-                                    <path d="M50 110 H70 M60 100 V120" stroke="#cbd5e1" stroke-width="2" />
-                                    <path d="M180 110 H200 M190 100 V120" stroke="#cbd5e1" stroke-width="2" />
-                                </g>
-
-                                <!-- Battery Charging Terminal -->
-                                <rect x="360" y="270" width="40" height="70" rx="6" fill="#1e293b" />
-                                <rect x="370" y="280" width="20" height="40" rx="3" fill="#0d9488" />
-                                <rect x="370" y="280" width="20" height="20" rx="1" fill="#10b981" />
-                                <path d="M375 264 H385 V270 H375 Z" fill="#94a3b8" />
-
-                                <!-- Floating Interactive Elements (Data Nodes) -->
-                                <!-- 1. Lightning bolt connector -->
-                                <path d="M330 270 L362 300 H330 L350 330" stroke="#0d9488" stroke-width="3"
-                                    stroke-linecap="round" stroke-linejoin="round" />
-
-                                <!-- 2. Leaf (Eco Accent) -->
-                                <g transform="translate(100, 110)">
-                                    <path d="M0 20 C 10 5, 25 5, 30 0 C 30 15, 20 25, 0 20 Z" fill="#10b981" />
-                                    <path d="M0 20 Q 15 15, 30 0" stroke="#ffffff" stroke-width="1.5" />
-                                </g>
-
-                                <!-- Gradients Definitions -->
-                                <defs>
-                                    <linearGradient id="emeraldGradient" x1="0" y1="0" x2="270" y2="110"
-                                        gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#064e3b" />
-                                        <stop offset="100%" stop-color="#0f5132" />
-                                    </linearGradient>
-                                    <linearGradient id="tealGradient" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0%" stop-color="#0d9488" />
-                                        <stop offset="100%" stop-color="#14b8a6" />
-                                    </linearGradient>
-                                </defs>
-                            </svg>
+                    <div class="lg:col-span-5 flex justify-center items-center reveal">
+                        <div class="w-full max-w-xl aspect-square relative">
+                            <div class="absolute inset-6 rounded-full bg-brand-teal opacity-10 blur-3xl hero-orb"></div>
+                            <div class="relative z-10 rounded-[32px] border border-white/70 bg-white/80 p-4 shadow-[0_20px_80px_-25px_rgba(6,78,59,0.3)] backdrop-blur">
+                                <div class="rounded-[28px] border border-brand-tealBorder bg-gradient-to-br from-brand-tealLight via-white to-brand-slateBg p-4">
+                                    <svg class="w-full h-full text-brand-emerald" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Illustration of an electric car linked to a smart charge monitoring dashboard">
+                                        <path d="M50 350 H450" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 8" />
+                                        <circle cx="250" cy="250" r="180" stroke="#f1f5f9" stroke-width="4" />
+                                        <path d="M120 200 C 150 120, 350 120, 380 200" stroke="url(#tealGradient)" stroke-width="3" stroke-linecap="round" />
+                                        <path d="M380 300 C 350 380, 150 380, 120 300" stroke="url(#tealGradient)" stroke-width="3" stroke-linecap="round" />
+                                        <g transform="translate(110, 210)">
+                                            <path d="M40 70 L70 30 C 80 25, 180 25, 190 30 L220 70 C 250 75, 270 90, 270 100 L260 115 H20 C 10 115, 10 85, 40 70 Z" fill="#e2e8f0" opacity="0.6" />
+                                            <path d="M30 65 L65 25 C 75 20, 175 20, 185 25 L220 65 C 245 70, 255 85, 255 95 L250 110 H15 C 5 110, 5 80, 30 65 Z" fill="url(#emeraldGradient)" />
+                                            <path d="M72 28 H125 V 60 H 45 Z" fill="#ffffff" opacity="0.8" />
+                                            <path d="M135 28 H178 L202 60 H 135 Z" fill="#ffffff" opacity="0.8" />
+                                            <circle cx="240" cy="78" r="6" fill="#fef08a" />
+                                            <path d="M15 72 H22 V78 H15 Z" fill="#ef4444" />
+                                            <circle cx="60" cy="110" r="24" fill="#1e293b" stroke="#ffffff" stroke-width="4" />
+                                            <circle cx="60" cy="110" r="10" fill="#94a3b8" />
+                                            <circle cx="190" cy="110" r="24" fill="#1e293b" stroke="#ffffff" stroke-width="4" />
+                                            <circle cx="190" cy="110" r="10" fill="#94a3b8" />
+                                            <path d="M50 110 H70 M60 100 V120" stroke="#cbd5e1" stroke-width="2" />
+                                            <path d="M180 110 H200 M190 100 V120" stroke="#cbd5e1" stroke-width="2" />
+                                        </g>
+                                        <rect x="360" y="270" width="40" height="70" rx="6" fill="#1e293b" />
+                                        <rect x="370" y="280" width="20" height="40" rx="3" fill="#0d9488" />
+                                        <rect x="370" y="280" width="20" height="20" rx="1" fill="#10b981" />
+                                        <path d="M375 264 H385 V270 H375 Z" fill="#94a3b8" />
+                                        <path d="M330 270 L362 300 H330 L350 330" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                                        <g transform="translate(100, 110)">
+                                            <path d="M0 20 C 10 5, 25 5, 30 0 C 30 15, 20 25, 0 20 Z" fill="#10b981" />
+                                            <path d="M0 20 Q 15 15, 30 0" stroke="#ffffff" stroke-width="1.5" />
+                                        </g>
+                                        <defs>
+                                            <linearGradient id="emeraldGradient" x1="0" y1="0" x2="270" y2="110" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#064e3b" />
+                                                <stop offset="100%" stop-color="#0f5132" />
+                                            </linearGradient>
+                                            <linearGradient id="tealGradient" x1="0" y1="0" x2="1" y2="1">
+                                                <stop offset="0%" stop-color="#0d9488" />
+                                                <stop offset="100%" stop-color="#14b8a6" />
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="absolute -left-3 top-8 hero-card rounded-2xl border border-white/80 bg-white/95 px-4 py-3 shadow-xl backdrop-blur">
+                                <p class="text-[10px] uppercase tracking-[0.25em] text-brand-slateMuted">Battery</p>
+                                <p class="text-lg font-semibold text-brand-emerald">82% Charged</p>
+                            </div>
+                            <div class="absolute right-2 top-14 hero-card delay-2 rounded-2xl border border-white/80 bg-white/95 px-4 py-3 shadow-xl backdrop-blur">
+                                <p class="text-[10px] uppercase tracking-[0.25em] text-brand-slateMuted">Trip</p>
+                                <p class="text-lg font-semibold text-brand-emerald">Sea Shore Route</p>
+                            </div>
+                            <div class="absolute bottom-4 left-8 hero-card delay-3 rounded-2xl border border-white/80 bg-white/95 px-4 py-3 shadow-xl backdrop-blur">
+                                <p class="text-[10px] uppercase tracking-[0.25em] text-brand-slateMuted">Maintenance</p>
+                                <p class="text-lg font-semibold text-brand-emerald">Next Service • 2 Weeks</p>
+                            </div>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
@@ -348,134 +389,137 @@
         </section>
 
         <!-- FEATURES SECTION -->
-        <!-- Responsive grid layout containing cards with micro-interactions and icons -->
         <section id="features" class="py-20 lg:py-28 bg-brand-slateBg">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-                <!-- Section Header -->
-                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal">
                     <h2 class="text-xs font-bold uppercase tracking-widest text-brand-teal">Core Features</h2>
-                    <p class="text-3xl sm:text-4xl font-bold tracking-tight text-brand-emerald font-display">Everything
-                        you need to pilot your EV journey</p>
-                    <p class="text-base text-brand-slateMuted">EcoPilot streamlines ownership workflows by tracking
-                        safety metrics, routing trips efficiently, and maximizing battery lifecycles.</p>
+                    <p class="text-3xl sm:text-4xl font-bold tracking-tight text-brand-emerald font-display">Everything you need to run your EV life with confidence</p>
+                    <p class="text-base text-brand-slateMuted">EcoPilot brings smart planning, insight, and reliable support into one premium experience.</p>
                 </div>
 
-                <!-- Features Grid Layout -->
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-                    <!-- Feature Card 1: Battery Monitoring -->
-                    <div
-                        class="group h-full flex flex-col bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
-                        <div
-                            class="bg-brand-tealLight p-3.5 rounded-xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
-                            <!-- Battery Status Icon -->
+                    <div class="reveal group h-full flex flex-col bg-white rounded-3xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="bg-brand-tealLight p-3.5 rounded-2xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
                             <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-emerald mt-6 font-display">Smart Trip Planner</h3>
+                        <p class="text-sm text-brand-slateMuted mt-3 leading-relaxed">Map efficient journeys, discover charging stops, and cut range anxiety with smart route planning.</p>
+                    </div>
+
+                    <div class="reveal group h-full flex flex-col bg-white rounded-3xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="bg-brand-tealLight p-3.5 rounded-2xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
+                            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-emerald mt-6 font-display">Maintenance Tracker</h3>
+                        <p class="text-sm text-brand-slateMuted mt-3 leading-relaxed">Keep service history, reminders, and upkeep tasks organised with polished, simple tracking.</p>
+                    </div>
+
+                    <div class="reveal group h-full flex flex-col bg-white rounded-3xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="bg-brand-tealLight p-3.5 rounded-2xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
+                            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-emerald mt-6 font-display">Vehicle Dashboard</h3>
+                        <p class="text-sm text-brand-slateMuted mt-3 leading-relaxed">Monitor your EV status at a glance through a clean dashboard designed for daily use.</p>
+                    </div>
+
+                    <div class="reveal group h-full flex flex-col bg-white rounded-3xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="bg-brand-tealLight p-3.5 rounded-2xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
+                            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
                             </svg>
                         </div>
                         <h3 class="text-xl font-bold text-brand-emerald mt-6 font-display">Battery Monitoring</h3>
-                        <p class="text-sm text-brand-slateMuted mt-3 leading-relaxed">
-                            Analyze current charge levels, estimated range dynamically updated based on weather, and
-                            temperature conditions to safeguard cell longevity.
-                        </p>
+                        <p class="text-sm text-brand-slateMuted mt-3 leading-relaxed">Track battery health, charge expectations, and efficiency trends with confidence and clarity.</p>
                     </div>
 
-                    <!-- Feature Card 2: Smart Trip Planning -->
-                    <div
-                        class="group h-full flex flex-col bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
-                        <div
-                            class="bg-brand-tealLight p-3.5 rounded-xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
-                            <!-- Route Icon -->
+                    <div class="reveal group h-full flex flex-col bg-white rounded-3xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="bg-brand-tealLight p-3.5 rounded-2xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
                             <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold text-brand-emerald mt-6 font-display">Smart Trip Planning</h3>
-                        <p class="text-sm text-brand-slateMuted mt-3 leading-relaxed">
-                            Input coordinates to compute optimal paths that coordinate topographic elevations, speed
-                            variations, and automatic charging stops.
-                        </p>
+                        <h3 class="text-xl font-bold text-brand-emerald mt-6 font-display">User Profiles</h3>
+                        <p class="text-sm text-brand-slateMuted mt-3 leading-relaxed">Create a personal EV profile and keep your preferences, vehicle details, and habits ready.</p>
                     </div>
 
-                    <!-- Feature Card 3: Charging Station Finder -->
-                    <div
-                        class="group h-full flex flex-col bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
-                        <div
-                            class="bg-brand-tealLight p-3.5 rounded-xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
-                            <!-- Map Pin + Bolt Icon -->
+                    <div class="reveal group h-full flex flex-col bg-white rounded-3xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="bg-brand-tealLight p-3.5 rounded-2xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
                             <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold text-brand-emerald mt-6 font-display">Charging Station Finder</h3>
-                        <p class="text-sm text-brand-slateMuted mt-3 leading-relaxed">
-                            Discover active fast chargers nearby. Filter results according to plug configurations,
-                            charge capacities, network pricing, and real-time utilization.
-                        </p>
+                        <h3 class="text-xl font-bold text-brand-emerald mt-6 font-display">Secure Local Storage</h3>
+                        <p class="text-sm text-brand-slateMuted mt-3 leading-relaxed">Save your EV details locally in the browser so your profile stays accessible whenever you return.</p>
                     </div>
+                </div>
+            </div>
+        </section>
 
-                    <!-- Feature Card 4: Maintenance Tracking -->
-                    <div
-                        class="group h-full flex flex-col bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
-                        <div
-                            class="bg-brand-tealLight p-3.5 rounded-xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
-                            <!-- Wrench/Calendar Icon -->
-                            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-brand-emerald mt-6 font-display">Maintenance Tracking</h3>
-                        <p class="text-sm text-brand-slateMuted mt-3 leading-relaxed">
-                            Organize reminders for inspections, tire rotations, brake pad replacements, and
-                            software system configuration alerts automatically.
-                        </p>
+        <!-- HOW ECOPILOT WORKS -->
+        <section id="how-it-works" class="py-20 lg:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-teal">How EcoPilot Works</h2>
+                    <p class="text-3xl sm:text-4xl font-bold tracking-tight text-brand-emerald font-display">A smooth journey from setup to smarter ownership</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 reveal">
+                    <div class="rounded-3xl border border-slate-100 bg-brand-tealLight p-7 shadow-premium">
+                        <div class="text-3xl font-bold text-brand-emerald font-display mb-3">01</div>
+                        <h3 class="text-xl font-semibold text-brand-emerald">Register</h3>
+                        <p class="text-sm text-brand-slateMuted mt-2">Create your account and unlock the full EcoPilot experience in seconds.</p>
                     </div>
-
-                    <!-- Feature Card 5: Battery Health Insights -->
-                    <div
-                        class="group h-full flex flex-col bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
-                        <div
-                            class="bg-brand-tealLight p-3.5 rounded-xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
-                            <!-- Analytics Chart Icon -->
-                            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-brand-emerald mt-6 font-display">Battery Health Insights</h3>
-                        <p class="text-sm text-brand-slateMuted mt-3 leading-relaxed">
-                            Analyze state-of-health degradation coefficients, charging profile metrics, and comparative
-                            analytics to preserve maximum EV valuation.
-                        </p>
+                    <div class="rounded-3xl border border-slate-100 bg-brand-tealLight p-7 shadow-premium">
+                        <div class="text-3xl font-bold text-brand-emerald font-display mb-3">02</div>
+                        <h3 class="text-xl font-semibold text-brand-emerald">Add Vehicle</h3>
+                        <p class="text-sm text-brand-slateMuted mt-2">Save your EV profile and keep your preferred setup ready whenever you return.</p>
                     </div>
-
-                    <!-- Feature Card 6: Emergency Support -->
-                    <div
-                        class="group h-full flex flex-col bg-white rounded-2xl p-8 border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 transform hover:-translate-y-1">
-                        <div
-                            class="bg-brand-tealLight p-3.5 rounded-xl border border-brand-tealBorder w-14 h-14 flex items-center justify-center text-brand-emerald group-hover:bg-brand-emerald group-hover:text-white transition-colors duration-300">
-                            <!-- Support Lifeline Icon -->
-                            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-brand-emerald mt-6 font-display">Emergency Support</h3>
-                        <p class="text-sm text-brand-slateMuted mt-3 leading-relaxed">
-                            Access critical assistance channels: roadside EV transport, mobile fast charging responders,
-                            battery diagnostics assistance hotline, and safety advice.
-                        </p>
+                    <div class="rounded-3xl border border-slate-100 bg-brand-tealLight p-7 shadow-premium">
+                        <div class="text-3xl font-bold text-brand-emerald font-display mb-3">03</div>
+                        <h3 class="text-xl font-semibold text-brand-emerald">Plan Trips</h3>
+                        <p class="text-sm text-brand-slateMuted mt-2">Design efficient routes around charging points and travel needs with less stress.</p>
                     </div>
+                    <div class="rounded-3xl border border-slate-100 bg-brand-tealLight p-7 shadow-premium">
+                        <div class="text-3xl font-bold text-brand-emerald font-display mb-3">04</div>
+                        <h3 class="text-xl font-semibold text-brand-emerald">Track Maintenance</h3>
+                        <p class="text-sm text-brand-slateMuted mt-2">Stay prepared with service reminders and a cleaner record of your EV upkeep.</p>
+                    </div>
+                    <div class="rounded-3xl border border-slate-100 bg-brand-tealLight p-7 shadow-premium">
+                        <div class="text-3xl font-bold text-brand-emerald font-display mb-3">05</div>
+                        <h3 class="text-xl font-semibold text-brand-emerald">Monitor Dashboard</h3>
+                        <p class="text-sm text-brand-slateMuted mt-2">Review battery, travel, and ownership insights from one polished view.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <section id="why-choose" class="py-20 lg:py-28 bg-brand-slateBg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-teal">Why Choose EcoPilot</h2>
+                    <p class="text-3xl sm:text-4xl font-bold tracking-tight text-brand-emerald font-display">Built to feel premium, simple, and dependable</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="reveal rounded-3xl border border-slate-100 bg-white p-8 shadow-premium hover:shadow-premium-hover transition-all duration-300">
+                        <div class="text-brand-emerald text-3xl font-bold mb-3">Smart</div>
+                        <p class="text-sm text-brand-slateMuted leading-relaxed">Turn planning, monitoring, and ownership insights into one calm and intelligent routine.</p>
+                    </div>
+                    <div class="reveal rounded-3xl border border-slate-100 bg-white p-8 shadow-premium hover:shadow-premium-hover transition-all duration-300">
+                        <div class="text-brand-emerald text-3xl font-bold mb-3">Reliable</div>
+                        <p class="text-sm text-brand-slateMuted leading-relaxed">Keep your vehicle details, service reminders, and local profile information available whenever you need them.</p>
+                    </div>
+                    <div class="reveal rounded-3xl border border-slate-100 bg-white p-8 shadow-premium hover:shadow-premium-hover transition-all duration-300">
+                        <div class="text-brand-emerald text-3xl font-bold mb-3">Easy to Use</div>
+                        <p class="text-sm text-brand-slateMuted leading-relaxed">Enjoy a polished experience that stays beginner-friendly, clear, and welcoming on every screen.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1162,62 +1206,42 @@
     <footer class="bg-brand-emerald text-white border-t border-brand-emeraldLight/30 py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 pb-12 border-b border-white/10">
-
-                <!-- Footer Info / Branding Column -->
                 <div class="md:col-span-5 space-y-4">
                     <div class="flex items-center space-x-3">
                         <div class="bg-white p-1.5 rounded-xl border border-white/20 flex items-center justify-center">
-                            <img src="logo.jpeg" alt="EcoPilot Logo" class="w-7 h-7 object-contain rounded">
+                            <img src="images/logo.jpeg" alt="EcoPilot Logo" class="w-7 h-7 object-contain rounded">
                         </div>
                         <span class="text-2xl font-bold tracking-tight font-display text-white">EcoPilot</span>
                     </div>
                     <p class="text-sm text-brand-tealLight/80 max-w-sm">
-                        EcoPilot is a collaborative technology suite developed for EV diagnostics, dynamic trip
-                        management, charging infrastructure search, and manufacturer telemetry interfaces.
+                        A premium EV companion for smarter charging, trip planning, service tracking, and everyday ownership confidence.
                     </p>
                 </div>
 
-                <!-- Footer Quick Links Column -->
-                <div class="md:col-span-3 space-y-4">
+                <div class="md:col-span-2 space-y-4">
                     <h4 class="text-sm font-semibold uppercase tracking-wider text-brand-tealLight">Quick Links</h4>
                     <ul class="space-y-2">
-                        <li><a href="#home"
-                                class="text-sm text-brand-tealLight/80 hover:text-white transition-colors">Back to
-                                Top</a></li>
-                        <li><a href="#features"
-                                class="text-sm text-brand-tealLight/80 hover:text-white transition-colors">Core
-                                Features</a></li>
-                        <li><a href="#future-scope"
-                                class="text-sm text-brand-tealLight/80 hover:text-white transition-colors">Services</a>
-                        </li>
-                        <li><a href="#about"
-                                class="text-sm text-brand-tealLight/80 hover:text-white transition-colors">About
-                                Project</a></li>
-                        <li><a href="#contact"
-                                class="text-sm text-brand-tealLight/80 hover:text-white transition-colors">Contact
-                                Support</a></li>
+                        <li><a href="#home" class="text-sm text-brand-tealLight/80 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#features" class="text-sm text-brand-tealLight/80 hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#how-it-works" class="text-sm text-brand-tealLight/80 hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="#about" class="text-sm text-brand-tealLight/80 hover:text-white transition-colors">About</a></li>
                     </ul>
                 </div>
 
-                <!-- Footer Contact Details Column -->
-                <div class="md:col-span-4 space-y-4">
-                    <h4 class="text-sm font-semibold uppercase tracking-wider text-brand-tealLight">Contact & Resources
-                    </h4>
+                <div class="md:col-span-5 space-y-4">
+                    <h4 class="text-sm font-semibold uppercase tracking-wider text-brand-tealLight">Contact & Resources</h4>
                     <p class="text-sm text-brand-tealLight/80">
-                        Interested in early BMS hardware diagnostics beta access? Send a note to our integration desk.
+                        Reach our support team for product questions, EV insights, or early access to more features.
                     </p>
                     <div class="text-sm text-brand-tealLight/80 space-y-1">
-                        <p><strong>Phone:</strong>+91 7510515199</p>
-                        <p><strong>Email:</strong> <a href="mailto:support@ecopilot-ev.com"
-                                class="underline hover:text-white transition-colors">support@ecopilot-ev.com</a></p>
+                        <p><strong>Phone:</strong> +91 7510515199</p>
+                        <p><strong>Email:</strong> <a href="mailto:support@ecopilot-ev.com" class="underline hover:text-white transition-colors">support@ecopilot-ev.com</a></p>
+                        <p><strong>GitHub:</strong> <a href="https://github.com/shiva-a-karthik/Full-Stack-Development-Lab" target="_blank" rel="noopener" class="underline hover:text-white transition-colors">View Project</a></p>
                     </div>
                 </div>
-
             </div>
 
-            <!-- Footer Legal Subbar -->
-            <div
-                class="flex flex-col sm:flex-row items-center justify-between pt-8 text-xs text-brand-tealLight/60 space-y-4 sm:space-y-0">
+            <div class="flex flex-col sm:flex-row items-center justify-between pt-8 text-xs text-brand-tealLight/60 space-y-4 sm:space-y-0">
                 <p>&copy; 2026 EcoPilot. All rights reserved.</p>
                 <div class="flex space-x-6">
                     <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
@@ -1231,6 +1255,32 @@
     <!-- INTERACTIVE VANILLA JAVASCRIPT -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const registerButtons = document.querySelectorAll('[data-open-signup]');
+            const openSignupModal = () => {
+                const signupModal = document.getElementById('signup-modal');
+                if (signupModal) {
+                    signupModal.classList.remove('hidden');
+                }
+            };
+
+            registerButtons.forEach(button => button.addEventListener('click', openSignupModal));
+
+            const revealElements = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.15 });
+
+                revealElements.forEach(element => revealObserver.observe(element));
+            } else {
+                revealElements.forEach(element => element.classList.add('visible'));
+            }
+
             // ============================================================
             // Navigation Handlers (Mobile Toggle & Smooth Scroll)
             // ============================================================
