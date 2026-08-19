@@ -202,10 +202,10 @@
                     class="inline-flex items-center justify-center px-4 py-2 border border-slate-200 text-sm font-semibold rounded-xl text-brand-emerald bg-white hover:bg-slate-50 transition-all shadow-sm">
                     Login
                 </a>
-                <button type="button" id="register-nav-btn" data-open-signup
+                <a href="/register" id="register-nav-btn"
                     class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-semibold rounded-xl text-white bg-brand-emerald hover:bg-brand-emeraldHover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-emerald transition-all shadow-sm hover:scale-105 active:scale-95">
                     Register
-                </button>
+                </a>
             </div>
 
             <!-- Hamburger Button (Mobile Only) -->
@@ -238,8 +238,8 @@
                 <div class="grid grid-cols-2 gap-3 pt-3">
                     <a href="/login"
                         class="block w-full text-center px-4 py-2.5 text-base font-semibold text-brand-emerald bg-white border border-slate-200 rounded-xl transition-all">Login</a>
-                    <button type="button" data-open-signup
-                        class="block w-full text-center px-4 py-2.5 text-base font-semibold text-white bg-brand-emerald hover:bg-brand-emeraldHover rounded-xl transition-all">Register</button>
+                    <a href="/register"
+                        class="block w-full text-center px-4 py-2.5 text-base font-semibold text-white bg-brand-emerald hover:bg-brand-emeraldHover rounded-xl transition-all">Register</a>
                 </div>
             </div>
         </div>
@@ -1255,15 +1255,11 @@
     <!-- INTERACTIVE VANILLA JAVASCRIPT -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Register buttons → navigate to the React Register page
             const registerButtons = document.querySelectorAll('[data-open-signup]');
-            const openSignupModal = () => {
-                const signupModal = document.getElementById('signup-modal');
-                if (signupModal) {
-                    signupModal.classList.remove('hidden');
-                }
-            };
-
-            registerButtons.forEach(button => button.addEventListener('click', openSignupModal));
+            registerButtons.forEach(button => button.addEventListener('click', () => {
+                window.location.href = '/register';
+            }));
 
             const revealElements = document.querySelectorAll('.reveal');
             if ('IntersectionObserver' in window) {
